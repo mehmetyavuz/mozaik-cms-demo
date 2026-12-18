@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+# Çalışma anında oluşan veri ve derlenmiş ön yüzler
+WebApi/data/
+WebApi/wwwroot/

@@ -1,0 +1,10 @@
+**/node_modules
+**/dist
+**/bin
+**/obj
+**/.vs
+api/WebApi/data
+api/WebApi/wwwroot
+.git
+*.md
+docs

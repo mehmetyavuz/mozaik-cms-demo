@@ -1,0 +1,183 @@
+{
+  "app": {
+    "title": "Mozaik · Site Paneli"
+  },
+  "lang": {
+    "switch": "Arayüz dili",
+    "tr": "Türkçe",
+    "en": "English"
+  },
+  "nav": {
+    "contents": "İçerikler",
+    "menu": "Menü",
+    "sliders": "Slaytlar",
+    "campaigns": "Kampanyalar",
+    "publications": "Yayınlar",
+    "services": "Servisler",
+    "numbers": "Sayılar",
+    "settings": "Genel Ayarlar",
+    "openSite": "{domain} sitesini yeni sekmede aç",
+    "logout": "Oturumu Kapat"
+  },
+  "common": {
+    "loading": "Yükleniyor...",
+    "emptyList": "Liste boş",
+    "save": "Kaydet",
+    "saving": "Kaydediliyor...",
+    "cancel": "Vazgeç",
+    "close": "Kapat",
+    "result": "İşlem Sonucu",
+    "yes": "Evet",
+    "no": "Hayır",
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "add": "Ekle",
+    "open": "Aç",
+    "copy": "Kopyala",
+    "title": "Başlık",
+    "link": "Bağlantı",
+    "image": "Görüntü",
+    "language": "Dil",
+    "contentLanguage": "İçerik dili",
+    "langTr": "Türkçe",
+    "langEn": "English",
+    "published": "Yayında",
+    "notPublished": "Yayında değil",
+    "isPublished": "Yayında Mı?",
+    "body": "Gövde Metni",
+    "pagination": "Sayfalar",
+    "previous": "Önceki",
+    "next": "Sonraki",
+    "fetchError": "Veriler çekilirken hata oluştu!",
+    "saved": "Veriler başarıyla kaydedildi!",
+    "updated": "Veriler başarıyla güncellendi!",
+    "saveError": "Veriler kaydedilirken hata oluştu!",
+    "orderSaved": "Sıralama başarıyla güncellendi!",
+    "orderSaveError": "Sıralama kaydedilirken hata oluştu!"
+  },
+  "table": {
+    "dragHint": "Tablodaki satırları sürükleyerek sıralamayı değiştirebilirsiniz.",
+    "changeOrder": "Sıralamayı Değiştir",
+    "saveOrder": "Sıralamayı Kaydet",
+    "create": "Yeni Oluştur"
+  },
+  "login": {
+    "heading": "Site paneline giriş",
+    "lead": "Sitenizin içeriğini, menüsünü ve ayarlarını buradan yönetirsiniz.",
+    "demoBadge": "Demo",
+    "demoNote": "Oturum açtığınızda size özel bir kopya açılır; yaptığınız değişiklikleri yalnızca siz görürsünüz. {minutes} dakika işlem yapılmazsa kopya silinir ve siteler örnek verilere döner. Kullanıcı adı ve şifre hazırdır; yönetmek istediğiniz siteyi seçip oturum açabilirsiniz.",
+    "site": "Site",
+    "domainPlaceholder": "sitenin alan adı",
+    "username": "Kullanıcı Adı",
+    "password": "Şifre",
+    "submitting": "Oturum açılıyor...",
+    "submit": "Oturum Aç",
+    "failed": "Oturum açılamadı. Lütfen tekrar deneyin."
+  },
+  "notFound": {
+    "heading": "Sayfa bulunamadı",
+    "back": "Panele dön"
+  },
+  "category": {
+    "news": "Haber",
+    "event": "Etkinlik",
+    "announcement": "Duyuru",
+    "agenda": "Gündem",
+    "education": "Eğitim",
+    "health": "Sağlık",
+    "sports": "Spor"
+  },
+  "content": {
+    "list": "İçerik Listesi",
+    "create": "Yeni İçerik",
+    "edit": "İçerik Düzenle",
+    "pageType": "Sayfa Tipi",
+    "type": "Tipi",
+    "page": "Sayfa",
+    "block": "Blok",
+    "category": "Kategori",
+    "linkHelp": "Listeden içeriğe tıklandığında farklı bir sayfa/dosya açılmasını istiyorsanız, sayfanın/dosyanın bağlantısını buraya girebilirsiniz.",
+    "listImage": "Liste Görüntüsü",
+    "imageTitle": "Resim Başlığı",
+    "images": "Resimler",
+    "fileTitle": "Dosya Başlığı",
+    "files": "Dosyalar",
+    "atTop": "Listede en üstte gözüksün",
+    "subtitle": "alt başlık",
+    "searchPerson": "kişi ara...",
+    "linkCopied": "Bağlantı Kopyalandı !",
+    "confirmDelete": "{title} içeriğini silmek istediğinize emin misiniz?",
+    "deleted": "{title} başlıklı içerik silindi!",
+    "deleteError": "{title} içeriği silinirken hata oluştu!"
+  },
+  "menu": {
+    "list": "Menü Listesi",
+    "create": "Menü Oluştur",
+    "edit": "Menü Düzenle",
+    "parent": "Üst Menü",
+    "content": "İçerik",
+    "contentHelp": "Bu menüye tıklandığında açılmasını istediğiniz içeriği seçebilirsiniz.",
+    "noContent": "İçeriğe Bağlama",
+    "showPassive": "Pasif Görünsün",
+    "confirmDelete": "\"{title}\" menü öğesini silmek istediğinize emin misiniz?",
+    "deleted": "{title} menü öğesi silindi!",
+    "deleteError": "{title} menü öğesi silinirken hata oluştu!"
+  },
+  "slider": {
+    "list": "Slayt Listesi",
+    "create": "Yeni Slayt",
+    "edit": "Slayt Düzenle",
+    "confirmDelete": "{title} slaytını silmek istediğinize emin misiniz?",
+    "deleted": "{title} slaytı silindi!",
+    "deleteError": "{title} slaytı silinirken hata oluştu!"
+  },
+  "campaign": {
+    "list": "Kampanya Listesi",
+    "create": "Yeni Kampanya",
+    "edit": "Kampanya Düzenle",
+    "startDate": "Başlangıç Tarihi",
+    "finishDate": "Bitiş Tarihi",
+    "date": "Tarih",
+    "confirmDelete": "{title} kampanyasını silmek istediğinize emin misiniz?",
+    "deleted": "{title} kampanyası silindi!",
+    "deleteError": "{title} kampanyası silinirken hata oluştu!"
+  },
+  "publication": {
+    "list": "Yayın Listesi",
+    "create": "Yeni Yayın",
+    "edit": "Yayın Düzenle",
+    "confirmDelete": "{title} yayınını silmek istediğinize emin misiniz?",
+    "deleted": "{title} yayını silindi!",
+    "deleteError": "{title} yayını silinirken hata oluştu!"
+  },
+  "service": {
+    "list": "Servis Listesi",
+    "create": "Yeni Servis",
+    "edit": "Servis Düzenle",
+    "confirmDelete": "Servisi silmek istediğinize emin misiniz?",
+    "deleted": "Servis silindi!",
+    "deleteError": "Servis silinirken hata oluştu!"
+  },
+  "number": {
+    "list": "Sayı Listesi",
+    "create": "Yeni Sayı",
+    "edit": "Sayı Düzenle",
+    "count": "Sayı",
+    "order": "Sıra",
+    "confirmDelete": "{title} kaydını silmek istediğinize emin misiniz?",
+    "deleted": "{title} kaydı silindi!",
+    "deleteError": "{title} kaydı silinirken hata oluştu!"
+  },
+  "settings": {
+    "siteName": "Site Adı",
+    "email": "Eposta Adresi",
+    "phone": "Tel",
+    "fax": "Faks",
+    "kep": "Eposta Adresi (Kep)",
+    "address": "Adres",
+    "mapLabel": "Harita Url Adresi (Google haritalardan aldığınız bağlantıyı aşağıya yapıştırınız)",
+    "mapPreview": "Harita, İletişim sayfasında aşağıdaki gibi görünecektir.",
+    "saved": "Bilgiler başarıyla güncellendi!",
+    "saveError": "Bilgiler kaydedilirken hata oluştu!"
+  }
+}

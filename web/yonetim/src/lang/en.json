@@ -1,0 +1,87 @@
+{
+  "app": {
+    "title": "Mozaik · Platform admin"
+  },
+  "lang": {
+    "switch": "Interface language",
+    "tr": "Turkish",
+    "en": "English"
+  },
+  "nav": {
+    "sites": "Sites",
+    "users": "Users",
+    "platform": "Platform",
+    "logout": "Sign out"
+  },
+  "common": {
+    "loading": "Loading...",
+    "active": "Active",
+    "passive": "Inactive",
+    "status": "Status",
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "save": "Save",
+    "close": "Close",
+    "result": "Result"
+  },
+  "login": {
+    "heading": "Platform admin",
+    "lead": "Create sites, choose their template and color, and manage users.",
+    "demoBadge": "Demo",
+    "demoNote": "Signing in opens a private copy just for you; only you see the changes you make. After {minutes} minutes without activity the copy is deleted and the sites return to the sample data. The username and password are already filled in.",
+    "username": "Username",
+    "password": "Password",
+    "submitting": "Signing in...",
+    "submit": "Sign in",
+    "failed": "Could not sign in. Please try again."
+  },
+  "notFound": {
+    "heading": "Page not found",
+    "back": "Back to sites"
+  },
+  "template": {
+    "label": "Template",
+    "unknown": "Template {id}",
+    "1": "Corporate",
+    "2": "Magazine",
+    "3": "Showcase",
+    "4": "Community"
+  },
+  "sites": {
+    "heading": "Sites",
+    "lead": "Each site is an independent tenant with its own content, template, color and users.",
+    "create": "New site",
+    "site": "Site",
+    "domain": "Domain",
+    "users": "Users",
+    "openSite": "Open the site in a new tab",
+    "editSite": "Edit {title}",
+    "empty": "No sites yet",
+    "modalCreate": "Create a site",
+    "modalUpdate": "Update site",
+    "name": "Site name",
+    "domainLabel": "Domain",
+    "domainPlaceholder": "example",
+    "themeColor": "Theme color",
+    "colorPicker": "Theme color picker",
+    "siteUsers": "Site users",
+    "usersPlaceholder": "usernames, separated by commas",
+    "siteStatus": "Site status",
+    "created": "{title} was created.",
+    "updated": "{title} was updated."
+  },
+  "people": {
+    "heading": "Users",
+    "lead": "All users on the platform and the sites they manage. Inactive users cannot sign in.",
+    "username": "Username",
+    "email": "Email",
+    "managedSites": "Managed sites",
+    "role": "Role",
+    "roleAdmin": "Admin",
+    "roleEditor": "Editor",
+    "activeLabel": "{name} is active",
+    "updated": "{name} is now {status}.",
+    "statusActive": "active",
+    "statusPassive": "inactive"
+  }
+}

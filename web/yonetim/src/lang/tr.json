@@ -1,0 +1,87 @@
+{
+  "app": {
+    "title": "Mozaik · Platform Yönetimi"
+  },
+  "lang": {
+    "switch": "Arayüz dili",
+    "tr": "Türkçe",
+    "en": "English"
+  },
+  "nav": {
+    "sites": "Siteler",
+    "users": "Kullanıcılar",
+    "platform": "Platform",
+    "logout": "Oturumu Kapat"
+  },
+  "common": {
+    "loading": "Yükleniyor...",
+    "active": "Aktif",
+    "passive": "Pasif",
+    "status": "Durum",
+    "edit": "Düzenle",
+    "cancel": "Vazgeç",
+    "save": "Kaydet",
+    "close": "Kapat",
+    "result": "İşlem Sonucu"
+  },
+  "login": {
+    "heading": "Platform yönetimi",
+    "lead": "Siteleri açar, şablon ve renklerini belirler, kullanıcıları yönetirsiniz.",
+    "demoBadge": "Demo",
+    "demoNote": "Oturum açtığınızda size özel bir kopya açılır; yaptığınız değişiklikleri yalnızca siz görürsünüz. {minutes} dakika işlem yapılmazsa kopya silinir ve siteler örnek verilere döner. Kullanıcı adı ve şifre hazırdır.",
+    "username": "Kullanıcı Adı",
+    "password": "Şifre",
+    "submitting": "Oturum açılıyor...",
+    "submit": "Oturum Aç",
+    "failed": "Oturum açılamadı. Lütfen tekrar deneyin."
+  },
+  "notFound": {
+    "heading": "Sayfa bulunamadı",
+    "back": "Sitelere dön"
+  },
+  "template": {
+    "label": "Şablon",
+    "unknown": "Şablon {id}",
+    "1": "Kurumsal",
+    "2": "Yayın",
+    "3": "Vitrin",
+    "4": "Topluluk"
+  },
+  "sites": {
+    "heading": "Siteler",
+    "lead": "Her site bağımsız bir kiracıdır: kendi içeriği, şablonu, rengi ve kullanıcıları vardır.",
+    "create": "Yeni Site",
+    "site": "Site",
+    "domain": "Alan adı",
+    "users": "Kullanıcılar",
+    "openSite": "Siteyi yeni sekmede aç",
+    "editSite": "{title} sitesini düzenle",
+    "empty": "Henüz site yok",
+    "modalCreate": "Yeni Site Oluştur",
+    "modalUpdate": "Siteyi Güncelle",
+    "name": "Site Adı",
+    "domainLabel": "Alan Adı",
+    "domainPlaceholder": "ornek",
+    "themeColor": "Tema Rengi",
+    "colorPicker": "Tema rengi seçici",
+    "siteUsers": "Site Kullanıcıları",
+    "usersPlaceholder": "kullanıcı adları, virgülle ayırın",
+    "siteStatus": "Site Durumu",
+    "created": "{title} sitesi oluşturuldu.",
+    "updated": "{title} sitesi güncellendi."
+  },
+  "people": {
+    "heading": "Kullanıcılar",
+    "lead": "Platformdaki bütün kullanıcılar ve yönettikleri siteler. Pasif kullanıcılar oturum açamaz.",
+    "username": "Kullanıcı Adı",
+    "email": "E-posta",
+    "managedSites": "Yönettiği Siteler",
+    "role": "Rol",
+    "roleAdmin": "Yönetici",
+    "roleEditor": "Editör",
+    "activeLabel": "{name} kullanıcısı aktif",
+    "updated": "{name} kullanıcısı {status} olarak güncellendi.",
+    "statusActive": "aktif",
+    "statusPassive": "pasif"
+  }
+}

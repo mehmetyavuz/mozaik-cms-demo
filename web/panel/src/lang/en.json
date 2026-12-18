@@ -1,0 +1,183 @@
+{
+  "app": {
+    "title": "Mozaik · Site panel"
+  },
+  "lang": {
+    "switch": "Interface language",
+    "tr": "Turkish",
+    "en": "English"
+  },
+  "nav": {
+    "contents": "Content",
+    "menu": "Menu",
+    "sliders": "Slides",
+    "campaigns": "Campaigns",
+    "publications": "Publications",
+    "services": "Services",
+    "numbers": "Numbers",
+    "settings": "Settings",
+    "openSite": "Open {domain} in a new tab",
+    "logout": "Sign out"
+  },
+  "common": {
+    "loading": "Loading...",
+    "emptyList": "Nothing here yet",
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "close": "Close",
+    "result": "Result",
+    "yes": "Yes",
+    "no": "No",
+    "edit": "Edit",
+    "delete": "Delete",
+    "add": "Add",
+    "open": "Open",
+    "copy": "Copy",
+    "title": "Title",
+    "link": "Link",
+    "image": "Image",
+    "language": "Language",
+    "contentLanguage": "Content language",
+    "langTr": "Turkish",
+    "langEn": "English",
+    "published": "Published",
+    "notPublished": "Not published",
+    "isPublished": "Published?",
+    "body": "Body",
+    "pagination": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "fetchError": "Could not load the data.",
+    "saved": "Saved.",
+    "updated": "Changes saved.",
+    "saveError": "Could not save the data.",
+    "orderSaved": "Order saved.",
+    "orderSaveError": "Could not save the order."
+  },
+  "table": {
+    "dragHint": "Drag the rows to change their order.",
+    "changeOrder": "Change order",
+    "saveOrder": "Save order",
+    "create": "Create new"
+  },
+  "login": {
+    "heading": "Sign in to the site panel",
+    "lead": "Manage your site's content, menu and settings here.",
+    "demoBadge": "Demo",
+    "demoNote": "Signing in opens a private copy just for you; only you see the changes you make. After {minutes} minutes without activity the copy is deleted and the sites return to the sample data. The username and password are already filled in; pick the site you want to manage and sign in.",
+    "site": "Site",
+    "domainPlaceholder": "site domain",
+    "username": "Username",
+    "password": "Password",
+    "submitting": "Signing in...",
+    "submit": "Sign in",
+    "failed": "Could not sign in. Please try again."
+  },
+  "notFound": {
+    "heading": "Page not found",
+    "back": "Back to the panel"
+  },
+  "category": {
+    "news": "News",
+    "event": "Event",
+    "announcement": "Announcement",
+    "agenda": "Agenda",
+    "education": "Education",
+    "health": "Health",
+    "sports": "Sports"
+  },
+  "content": {
+    "list": "Content list",
+    "create": "New content",
+    "edit": "Edit content",
+    "pageType": "Page type",
+    "type": "Type",
+    "page": "Page",
+    "block": "Block",
+    "category": "Category",
+    "linkHelp": "To open a different page or file when this item is clicked in a list, enter its link here.",
+    "listImage": "List image",
+    "imageTitle": "Image title",
+    "images": "Images",
+    "fileTitle": "File title",
+    "files": "Files",
+    "atTop": "Pin to the top of the list",
+    "subtitle": "subtitle",
+    "searchPerson": "search people...",
+    "linkCopied": "Link copied.",
+    "confirmDelete": "Delete the content {title}?",
+    "deleted": "{title} was deleted.",
+    "deleteError": "Could not delete {title}."
+  },
+  "menu": {
+    "list": "Menu list",
+    "create": "New menu item",
+    "edit": "Edit menu item",
+    "parent": "Parent menu",
+    "content": "Content",
+    "contentHelp": "Choose the content that opens when this menu item is clicked.",
+    "noContent": "Not linked to content",
+    "showPassive": "Show as inactive",
+    "confirmDelete": "Delete the menu item \"{title}\"?",
+    "deleted": "Menu item {title} was deleted.",
+    "deleteError": "Could not delete the menu item {title}."
+  },
+  "slider": {
+    "list": "Slide list",
+    "create": "New slide",
+    "edit": "Edit slide",
+    "confirmDelete": "Delete the slide {title}?",
+    "deleted": "Slide {title} was deleted.",
+    "deleteError": "Could not delete the slide {title}."
+  },
+  "campaign": {
+    "list": "Campaign list",
+    "create": "New campaign",
+    "edit": "Edit campaign",
+    "startDate": "Start date",
+    "finishDate": "End date",
+    "date": "Date",
+    "confirmDelete": "Delete the campaign {title}?",
+    "deleted": "Campaign {title} was deleted.",
+    "deleteError": "Could not delete the campaign {title}."
+  },
+  "publication": {
+    "list": "Publication list",
+    "create": "New publication",
+    "edit": "Edit publication",
+    "confirmDelete": "Delete the publication {title}?",
+    "deleted": "Publication {title} was deleted.",
+    "deleteError": "Could not delete the publication {title}."
+  },
+  "service": {
+    "list": "Service list",
+    "create": "New service",
+    "edit": "Edit service",
+    "confirmDelete": "Delete this service?",
+    "deleted": "Service deleted.",
+    "deleteError": "Could not delete the service."
+  },
+  "number": {
+    "list": "Number list",
+    "create": "New number",
+    "edit": "Edit number",
+    "count": "Number",
+    "order": "Order",
+    "confirmDelete": "Delete the entry {title}?",
+    "deleted": "{title} was deleted.",
+    "deleteError": "Could not delete {title}."
+  },
+  "settings": {
+    "siteName": "Site name",
+    "email": "Email address",
+    "phone": "Phone",
+    "fax": "Fax",
+    "kep": "Registered email (KEP)",
+    "address": "Address",
+    "mapLabel": "Map URL (paste the link you copied from Google Maps below)",
+    "mapPreview": "The map will appear on the Contact page as shown below.",
+    "saved": "Settings saved.",
+    "saveError": "Could not save the settings."
+  }
+}

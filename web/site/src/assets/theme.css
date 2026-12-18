@@ -1,0 +1,124 @@
+/*
+ * Tasarım dili: mürekkep + krem zemin, her kiracının kendi vurgu rengi.
+ * --accent ve türevleri çalışma anında sitenin tema renginden atanır (helpers/theme.js).
+ */
+:root {
+  --ink: #14121f;
+  --ink-2: #1e1b2e;
+  --cream: #f6f1e7;
+  --paper: #fffdf8;
+  --muted: #6b6778;
+  --line: rgba(20, 18, 31, .12);
+  --lime: #c6f24e;
+
+  --accent: #ff5a3c;
+  --on-accent: #14121f;
+  --accent-soft: #ffe4dd;
+
+  --radius: 18px;
+  --display: 'Bricolage Grotesque Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Bootstrap'in mavi birincil rengini kiracı rengine bağla */
+  --bs-primary: var(--accent);
+  --bs-link-color: var(--ink);
+  --bs-link-hover-color: var(--accent);
+  --bs-body-bg: var(--cream);
+  --bs-body-color: var(--ink);
+  --bs-body-font-family: var(--body);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6, .display {
+  font-family: var(--display);
+  font-weight: 750;
+  letter-spacing: -.02em;
+  line-height: 1.08;
+}
+
+a { color: var(--ink); text-underline-offset: .2em; }
+a:hover { color: var(--accent); }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+img { max-width: 100%; }
+
+/* ---------------------------------------------------------------- yapı taşları */
+
+.wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
+.section { padding-block: clamp(2.5rem, 6vw, 5rem); }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+}
+.eyebrow::before { content: ''; width: .7rem; height: .7rem; border-radius: 3px; background: var(--accent); }
+
+.section-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.section-head h2 { font-size: clamp(1.8rem, 4vw, 3rem); margin: .4rem 0 0; }
+
+.pill {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .7rem 1.25rem; border-radius: 999px; border: 1.5px solid var(--ink);
+  background: transparent; color: var(--ink); font-weight: 650; text-decoration: none; cursor: pointer;
+  transition: transform .25s cubic-bezier(.2, .8, .2, 1), background .2s, color .2s, box-shadow .25s;
+}
+.pill:hover { background: var(--ink); color: var(--cream); transform: translateY(-2px); }
+.pill.solid { background: var(--accent); color: var(--on-accent); box-shadow: 4px 4px 0 var(--ink); }
+.pill.solid:hover { background: var(--accent); color: var(--on-accent); box-shadow: 7px 7px 0 var(--ink); transform: translate(-3px, -3px); }
+.pill.small { padding: .4rem .9rem; font-size: .85rem; }
+
+.card-x {
+  background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--radius); overflow: hidden;
+  transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s;
+}
+a.card-x { display: block; text-decoration: none; color: inherit; }
+a.card-x:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--accent); color: inherit; }
+
+.arrow { display: inline-block; transition: transform .25s; }
+a:hover > .arrow, .pill:hover > .arrow { transform: translateX(4px); }
+
+/* Animasyon başlamadan önce gizlenen öğeler; hareket istemeyenlerde ve JS yokken görünür kalır. */
+.js-motion [data-reveal] { opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .js-motion [data-reveal] { opacity: 1; }
+  html { scroll-behavior: auto; }
+}
+
+/* ------------------------------------------------- Bootstrap bileşenlerinin uyarlanması */
+
+.btn { border-radius: 999px; font-weight: 600; }
+.btn-primary, .btn-outline-success:hover, .btn-success {
+  background: var(--accent); border-color: var(--ink); color: var(--on-accent);
+}
+.btn-outline-success { border: 1.5px solid var(--ink); color: var(--ink); }
+.bg-primary, .bg-success { background: var(--ink) !important; color: var(--cream); }
+.text-primary { color: var(--accent) !important; }
+.border-primary { border-color: var(--ink) !important; }
+.form-control { border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper); padding: .6rem 1.1rem; }
+.form-control:focus { border-color: var(--ink); box-shadow: 4px 4px 0 var(--accent); }
+.card { background: var(--paper); border: 1.5px solid var(--ink); border-radius: var(--radius); overflow: hidden; }
+.list-group-item { background: transparent; border-color: var(--line); }
+.list-group-item a { font-weight: 600; text-decoration: none; }
+.page-link { color: var(--ink); border: 1.5px solid var(--ink); margin: 0 .2rem; border-radius: 999px !important; background: var(--paper); min-width: 2.5rem; text-align: center; }
+.page-link:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.page-link.active { background: var(--accent); color: var(--on-accent); border-color: var(--ink); }
+.page-item.disabled .page-link { opacity: .35; background: transparent; }
+.modal-content { border: 1.5px solid var(--ink); border-radius: var(--radius); background: var(--paper); }
+
+/* Zengin metin içeriği */
+.ck-content { font-size: 1.08rem; line-height: 1.75; max-width: 46rem; }
+.ck-content h2, .ck-content h3 { margin-top: 2rem; }
+.ck-content p:first-child { font-size: 1.3rem; line-height: 1.55; font-family: var(--display); font-weight: 500; letter-spacing: -.01em; }
+.ck-content ul { padding-left: 1.2rem; }
+.ck-content li::marker { color: var(--accent); }
+.ck-content a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
