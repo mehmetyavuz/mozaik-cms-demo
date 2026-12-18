@@ -8,6 +8,7 @@ import i18n from '@/lang/i18n'
 import router from '@/router'
 import App from '@/App.vue'
 import {startListMotion} from '@/helpers/motion'
+import {loadPlatform, platformUrl} from '@/helpers/platform'
 
 
 const pinia = createPinia()
@@ -17,8 +18,15 @@ app.use(pinia)
 app.use(i18n)
 app.use(router)
 
-app.mount('#app')
-
-startListMotion(document.getElementById('app'))
+// Adres düzeni öğrenildikten sonra başlar. Paneller platformun adresinde çalışır:
+// bir kiracının alt alan adından açılırsa oturum ortak kalsın diye oraya yönlenir.
+loadPlatform().then(platform => {
+    if (platform.tenant) {
+        window.location.replace(platformUrl(window.location.pathname))
+        return
+    }
+    app.mount('#app')
+    startListMotion(document.getElementById('app'))
+})
 
 import 'bootstrap/dist/js/bootstrap.js'

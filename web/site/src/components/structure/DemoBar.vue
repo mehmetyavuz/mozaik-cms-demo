@@ -1,7 +1,7 @@
 <template>
   <div class="demo-bar">
     <div class="wrap inner">
-      <a class="wordmark" href="/" title="Mozaik">
+      <a class="wordmark" :href="platformUrl('/')" title="Mozaik">
         <span class="tile"></span>mozaik
       </a>
       <span class="note">
@@ -9,8 +9,8 @@
         {{ hasWorkspace ? t('demo.kopya') : t('demo.ornek') }}
       </span>
       <span class="actions">
-        <a href="/">{{ t('demo.tum siteler') }}</a>
-        <a class="edit" href="/panel/">{{ t('demo.duzenle') }}</a>
+        <a :href="platformUrl('/')">{{ t('demo.tum siteler') }}</a>
+        <a class="edit" :href="platformUrl('/panel/')">{{ t('demo.duzenle') }}</a>
       </span>
     </div>
   </div>
@@ -20,6 +20,7 @@
 // Yalnızca demo kurulumunda (VITE_DEMO=true) gösterilir: platforma dönüş ve yönetim paneline geçiş.
 import {onMounted, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
+import {platformUrl} from '@/helpers/platform'
 import {HTTP} from '@/helpers/http-common'
 
 const {t} = useI18n()

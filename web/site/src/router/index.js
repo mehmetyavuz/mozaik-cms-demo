@@ -5,6 +5,7 @@ import i18n from '@/lang/i18n';
 import {resolveDomain} from '@/helpers/site';
 import {applyTheme} from '@/helpers/theme';
 import {preferredLocale} from '@/helpers/locale';
+import {loadPlatform, tenantUrl} from '@/helpers/platform';
 import Home from '@/views/Home.vue'
 
 const isDemo = import.meta.env.VITE_DEMO === 'true'
@@ -52,12 +53,29 @@ const router = createRouter({
     routes
 })
 
+let platformReady = null
+
 router.beforeEach(async (to) => {
-    // Karşılama sayfasının adresinde dil yoktur: kayıtlı tercih kullanılır.
+    // Adres düzeni (alt alan adı mı, ?site= mi) ilk gezinmede API'den öğrenilir.
+    const platform = await (platformReady || (platformReady = loadPlatform()))
+
     if (to.name === 'landing') {
+        // Kiracının alt alan adında kök adres o kiracının ana sayfasıdır.
+        if (platform.tenant) return '/' + preferredLocale()
+        // Karşılama sayfasının adresinde dil yoktur: kayıtlı tercih kullanılır.
         i18n.global.locale = preferredLocale()
         document.documentElement.lang = i18n.global.locale
         return
+    }
+
+    // Alt alan adlı kurulumda platform adresine gelen eski ?site= bağlantıları kiracının adresine taşınır;
+    // kiracısı belli olmayan adresler karşılama sayfasına döner.
+    if (platform.baseHost && !platform.tenant) {
+        const domain = resolveDomain()
+        if (!domain) return '/'
+        sessionStorage.removeItem('cms.site')
+        window.location.replace(tenantUrl(domain, to.path))
+        return false
     }
 
     // Url'deki dil parametresini global dil olarak atama

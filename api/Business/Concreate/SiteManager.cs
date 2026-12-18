@@ -109,6 +109,11 @@ namespace Business.Concreate
             {
                 return new ErrorResult(Messages.SiteTitleDomainRequired);
             }
+            // Alan adı bir alt alan adı olarak kullanılabilmelidir (nova.ornek.com): tek bir DNS etiketi.
+            if (!System.Text.RegularExpressions.Regex.IsMatch(domain.Trim().ToLowerInvariant(), "^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$"))
+            {
+                return new ErrorResult(Messages.SiteDomainInvalid);
+            }
             if (!_templateDal.Any(x => x.Id == templateId))
             {
                 return new ErrorResult(Messages.TemplateNotFound);

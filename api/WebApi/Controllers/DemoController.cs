@@ -10,11 +10,13 @@ namespace WebApi.Controllers
     {
         private readonly DemoOptions _options;
         private readonly WorkspaceStore _store;
+        private readonly PlatformOptions _platform;
 
-        public DemoController(IOptions<DemoOptions> options, WorkspaceStore store)
+        public DemoController(IOptions<DemoOptions> options, WorkspaceStore store, IOptions<PlatformOptions> platform)
         {
             _options = options.Value;
             _store = store;
+            _platform = platform.Value;
         }
 
         /// <summary>Ön yüzlerin demo şeridini ve giriş formunu hazırlaması için.</summary>
@@ -47,7 +49,7 @@ namespace WebApi.Controllers
             {
                 _store.Delete(id);
             }
-            Response.Cookies.Delete(WorkspaceMiddleware.CookieName, new CookieOptions { Path = "/" });
+            Response.Cookies.Delete(WorkspaceMiddleware.CookieName, new CookieOptions { Path = "/", Domain = _platform.CookieDomain });
             return Ok();
         }
     }

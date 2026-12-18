@@ -65,6 +65,7 @@
 </template>
 
 <script>
+import {tenantUrl} from "@/helpers/platform";
 import { Modal } from 'bootstrap'
 import { HTTP } from '@/helpers/http'
 import ModalSite, {DEFAULT_COLOR, normalizeColor} from '@/components/ModalSite.vue'
@@ -103,9 +104,9 @@ export default {
         templateName(id) {
             return templateLabel(id, this.templates.find(item => item.id === id))
         },
-        // Ziyaretçi sitesi aynı alan adının kökünden yayınlanır; site ?site= parametresiyle seçilir
+        // Kiracının ziyaretçi sitesi: alt alan adlı kurulumda kendi adresi, tek adreste ?site= parametresi
         siteUrl(site) {
-            return `/${this.$i18n.locale}?site=${encodeURIComponent(site.domain)}`
+            return tenantUrl(site.domain, `/${this.$i18n.locale}`)
         },
         getSites() {
             this.loading = true

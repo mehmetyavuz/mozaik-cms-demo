@@ -95,6 +95,7 @@ namespace Core.Utilities.Messages
             [Messages.LoginRequired] = "Sign in to do this.",
             [Messages.DemoSessionExpired] = "Your demo session has ended. Sign in again to make changes.",
             [Messages.DemoStorageFull] = "Your demo workspace is full. Sign out and in again to reset it.",
+            [Messages.SiteDomainInvalid] = "The domain may contain only lowercase letters, digits and hyphens, and cannot start or end with a hyphen.",
         };
 
         /// <summary>Accept-Language başlığından desteklenen dili seçer; bilinmeyen diller Türkçeye düşer.</summary>

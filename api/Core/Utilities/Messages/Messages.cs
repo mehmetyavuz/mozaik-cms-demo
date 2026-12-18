@@ -118,5 +118,6 @@ namespace Core.Utilities.Messages
         public static string LoginRequired = "Bu işlem için giriş yapmalısınız.";
         public static string DemoSessionExpired = "Demo oturumunuz sona ermiş. Değişiklik yapmak için yeniden giriş yapın.";
         public static string DemoStorageFull = "Demo çalışma alanının depolama sınırı doldu. Çıkış yapıp yeniden girerek sıfırlayabilirsiniz.";
+        public static string SiteDomainInvalid = "Alan adı yalnızca küçük harf, rakam ve tire içerebilir; tireyle başlayıp bitemez.";
     }
 }

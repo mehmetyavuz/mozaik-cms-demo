@@ -47,6 +47,7 @@ namespace WebApi
         public void ConfigureServices(IServiceCollection services)
         {
             services.Configure<DemoOptions>(Configuration.GetSection("Demo"));
+            services.Configure<PlatformOptions>(Configuration.GetSection("Platform"));
             services.AddHttpContextAccessor();
 
             // Depolama: veritabanı ve yüklenen dosyalar

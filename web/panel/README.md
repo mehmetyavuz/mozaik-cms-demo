@@ -21,4 +21,4 @@ npm run build   # dist/ → API'nin wwwroot/panel/ klasörüne kopyalanır
 ```
 
 Ortam değişkenleri (hepsi isteğe bağlı): `VITE_API_BASE_URL` (varsayılan `/api`),
-`VITE_SOURCE_PATH` (varsayılan `/dosya/`), `VITE_SITE_URL` (varsayılan `/`).
+`VITE_SOURCE_PATH` (varsayılan `/dosya/`).

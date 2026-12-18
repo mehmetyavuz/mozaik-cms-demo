@@ -57,7 +57,7 @@
             <small>{{ t('landing.sablonu', {name: templateName(site.templateId)}) }} · {{ site.domain }}</small>
             <h3>{{ site.title }}</h3>
             <div class="go">
-              <a class="pill small open" :href="'/' + locale + '?site=' + site.domain">{{ t('landing.ac') }} <span class="arrow">→</span></a>
+              <a class="pill small open" :href="tenantUrl(site.domain, '/' + locale)">{{ t('landing.ac') }} <span class="arrow">→</span></a>
               <a class="edit" href="/panel/">{{ t('landing.panelde') }}</a>
             </div>
           </div>
@@ -111,6 +111,7 @@
 import {computed, nextTick, onBeforeUnmount, onMounted, ref} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {otherLocale, saveLocale} from '@/helpers/locale'
+import {tenantUrl} from '@/helpers/platform'
 import {useHead} from '@vueuse/head'
 import {HTTP} from '@/helpers/http-common'
 import {onColor} from '@/helpers/theme'

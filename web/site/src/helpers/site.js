@@ -1,21 +1,25 @@
+import {platform} from '@/helpers/platform'
+
 /*
  * Gösterilecek kiracının alan adını belirler.
  *
- * Gerçek kurulumda her kiracı kendi alt alan adında yayınlanır ve site buradan
- * çözülür (nova.ornek.com -> "nova"). Tek alan adından yayınlanan kurulumlarda
- * (demo, yerel geliştirme) site, adresteki ?site= parametresiyle seçilir ve sekme
- * kapanana kadar hatırlanır; hiçbiri yoksa VITE_SITE_DOMAIN kullanılır.
+ * Alt alan adlı kurulumda kiracı adresin kendisidir (nova.ornek.com -> "nova") ve API tarafından
+ * bildirilir. Tek adresten yayınlanan kurulumda (yerel geliştirme) kiracı, adresteki ?site=
+ * parametresiyle seçilir ve sekme kapanana kadar hatırlanır; hiçbiri yoksa VITE_SITE_DOMAIN kullanılır.
+ * Kiracı belirlenemiyorsa null döner.
  */
 const STORAGE_KEY = 'cms.site'
 
 export function resolveDomain() {
+    if (platform().tenant) return platform().tenant
+
     const fromQuery = new URLSearchParams(window.location.search).get('site')
     if (fromQuery) {
         sessionStorage.setItem(STORAGE_KEY, fromQuery)
     }
     return sessionStorage.getItem(STORAGE_KEY)
         || import.meta.env.VITE_SITE_DOMAIN
-        || window.location.host.split('.')[0]
+        || (platform().baseHost ? null : window.location.host.split('.')[0])
 }
 
 // İçerik bağlantısı: içinde nokta olanlar dış adrestir, diğerleri sitenin kendi içeriğidir.

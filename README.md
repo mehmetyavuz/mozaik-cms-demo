@@ -40,7 +40,7 @@ English, and a single Docker image that serves all of it.
 | Path | App | Stack |
 |---|---|---|
 | `/` | Platform landing page: the tenants and how it works | Vue 3, anime.js |
-| `/tr?site=<tenant>` | Visitor site of a tenant: four home page templates, mega menu, search, TR/EN | Vue 3, Vite, Pinia, vue-i18n, anime.js |
+| `<tenant>.<host>/tr` or `/tr?site=<tenant>` | Visitor site of a tenant: four home page templates, mega menu, search, TR/EN | Vue 3, Vite, Pinia, vue-i18n, anime.js |
 | `/panel/` | Tenant admin: pages, menus, sliders, attachments, rich text | Vue 3, CKEditor 5, vuedraggable |
 | `/yonetim/` | Platform admin: tenants, templates, colours, users | Vue 3, Bootstrap 5 |
 | `/api/` | REST API, Swagger at `/api/swagger` | ASP.NET Core 8, EF Core, SQLite, Autofac, AutoMapper, JWT |
@@ -67,9 +67,22 @@ The visitor app is the same build for every tenant. It resolves the tenant,
 asks the API for its template and colour, derives its palette from that colour
 (`web/site/src/helpers/theme.js`) and renders the matching home page.
 
-In production each tenant lives on its own subdomain and the visitor app reads
-the tenant from the host name. The demo runs on a single host, so the tenant is
-chosen with `?site=` instead (`web/site/src/helpers/site.js`).
+Tenants are addressed in one of two ways, chosen by one setting:
+
+- **Subdomains.** With `Platform:BaseHost` set to, say, `cms.example.com`, that
+  host serves the landing page and the two admin apps, and every tenant gets
+  `<domain>.cms.example.com`. One wildcard DNS record and one wildcard
+  certificate cover all of them, so a tenant created in the platform admin is
+  reachable on its own address straight away. The demo cookie is scoped to the
+  base host, which is what lets an edit made in the panel show up on the
+  tenant's subdomain.
+- **Single host.** With the setting empty, everything is on one host and the
+  tenant is chosen with `?site=`. This is the default for local development.
+
+The front ends do not hard-code either scheme. They ask `GET /api/platform`
+which one is in use and build every tenant link through one helper
+(`src/helpers/platform.js`). A tenant's domain is validated as a single DNS
+label for the same reason.
 
 ### Layers
 
@@ -167,6 +180,16 @@ cd web/site && npm install && npm run dev
 The Vite dev server proxies `/api` and `/dosya` to `http://localhost:8080`. The
 panels in `web/panel` and `web/yonetim` start the same way.
 
+To try tenant subdomains locally, use a `.localhost` name, which browsers
+resolve to this machine without any DNS setup:
+
+```bash
+docker run --rm -p 8080:8080 -e Platform__BaseHost=mozaik.localhost mozaik-demo
+```
+
+Then open http://mozaik.localhost:8080; the tenants are at
+`http://nova.mozaik.localhost:8080` and so on.
+
 ## Configuration
 
 Settings are in `api/WebApi/appsettings.json` and can be overridden with
@@ -176,6 +199,7 @@ environment variables (`Section__Key`).
 |---|---|
 | `Demo:Enabled` | Per-visitor workspaces and the demo account |
 | `Demo:IdleMinutes`, `Demo:MaxWorkspaces`, `Demo:MaxWorkspaceMb` | Workspace limits |
+| `Platform:BaseHost` | Host of the platform; tenants are served from its subdomains. Empty: single host with `?site=` |
 | `Storage:DataDir` | Where the database and uploads are written |
 | `TokenOptions:SecurityKey` | JWT signing key; a random one is generated per start when empty |
 | `Sso:LoginUrl` | Login service used when the demo is off |

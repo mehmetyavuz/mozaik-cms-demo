@@ -20,12 +20,14 @@ namespace WebApi.Demo
         private readonly RequestDelegate _next;
         private readonly WorkspaceStore _store;
         private readonly DemoOptions _options;
+        private readonly PlatformOptions _platform;
 
-        public WorkspaceMiddleware(RequestDelegate next, WorkspaceStore store, IOptions<DemoOptions> options)
+        public WorkspaceMiddleware(RequestDelegate next, WorkspaceStore store, IOptions<DemoOptions> options, IOptions<PlatformOptions> platform)
         {
             _next = next;
             _store = store;
             _options = options.Value;
+            _platform = platform.Value;
         }
 
         public async Task InvokeAsync(HttpContext context)
@@ -55,6 +57,8 @@ namespace WebApi.Demo
                             context.Response.Cookies.Append(CookieName, created, new CookieOptions
                             {
                                 HttpOnly = true,
+                                // Alt alan adlı kurulumda çalışma alanı panelde de kiracı sitelerinde de geçerlidir.
+                                Domain = _platform.CookieDomain,
                                 SameSite = SameSiteMode.Lax,
                                 Secure = secure,
                                 Path = "/",
