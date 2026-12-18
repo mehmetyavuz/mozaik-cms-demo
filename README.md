@@ -8,6 +8,14 @@ This repository is a complete, runnable demo: an ASP.NET Core 8 API, three
 Vue 3 front ends, sample data for four fictional organisations in Turkish and
 English, and a single Docker image that serves all of it.
 
+**Live demo: https://cms-demo.mehmetyavuz.dev** (sign in with `demo` / `demo`).
+Every visitor gets a private copy of the data, so you can edit anything. The
+tenants are on their own subdomains:
+[nova](https://nova.cms-demo.mehmetyavuz.dev),
+[pusula](https://pusula.cms-demo.mehmetyavuz.dev),
+[defne](https://defne.cms-demo.mehmetyavuz.dev),
+[kanat](https://kanat.cms-demo.mehmetyavuz.dev).
+
 ![Landing page](docs/landing.jpg)
 
 | Tenant site, "Corporate" template | Tenant site, "Showcase" template |
