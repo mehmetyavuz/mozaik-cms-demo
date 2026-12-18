@@ -11,6 +11,18 @@ namespace WebApi
     {
         public string BaseHost { get; set; }
 
+        /// <summary>
+        /// Kendi alt alan adı olan kiracılar, virgülle ayrılmış ("nova,defne"). Boşsa bütün kiracıların
+        /// alt alan adı vardır (joker DNS kaydı ve joker sertifika gerekir). Listede olmayan kiracılar
+        /// platform adresinde ?site= parametresiyle açılır.
+        /// </summary>
+        public string TenantSubdomains { get; set; }
+
+        /// <summary>Alt alan adı olan kiracılar; kısıt yoksa null.</summary>
+        public string[] SubdomainList => string.IsNullOrWhiteSpace(TenantSubdomains)
+            ? null
+            : TenantSubdomains.ToLowerInvariant().Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
         public bool UsesSubdomains => !string.IsNullOrWhiteSpace(BaseHost);
 
         /// <summary>İstek bir kiracının alt alan adına geldiyse kiracının alan adını, değilse null döner.</summary>
@@ -28,7 +40,12 @@ namespace WebApi
             }
             string label = host.Substring(0, host.Length - suffix.Length);
             // Yalnızca tek seviye: "a.b.cms.example.com" bir kiracı değildir.
-            return label.Length > 0 && !label.Contains('.') ? label : null;
+            if (label.Length == 0 || label.Contains('.'))
+            {
+                return null;
+            }
+            string[] allowed = SubdomainList;
+            return allowed == null || Array.IndexOf(allowed, label) >= 0 ? label : null;
         }
 
         /// <summary>Çerezlerin platform ve bütün kiracı adreslerinde geçerli olması için alan; tek adreste null.</summary>

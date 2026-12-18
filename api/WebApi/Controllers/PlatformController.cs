@@ -20,6 +20,8 @@ namespace WebApi.Controllers
             {
                 // Boşsa kiracılar alt alan adı yerine ?site= parametresiyle seçilir.
                 baseHost = _options.UsesSubdomains ? _options.CookieDomain : null,
+                // Yalnızca bu kiracıların alt alan adı vardır; null ise hepsinin.
+                subdomains = _options.UsesSubdomains ? _options.SubdomainList : null,
                 // İstek bir kiracının alt alan adına geldiyse o kiracı.
                 tenant = _options.TenantOf(Request.Host.Host)
             });

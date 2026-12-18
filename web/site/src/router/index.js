@@ -5,7 +5,7 @@ import i18n from '@/lang/i18n';
 import {resolveDomain} from '@/helpers/site';
 import {applyTheme} from '@/helpers/theme';
 import {preferredLocale} from '@/helpers/locale';
-import {loadPlatform, tenantUrl} from '@/helpers/platform';
+import {hasSubdomain, loadPlatform, tenantUrl} from '@/helpers/platform';
 import Home from '@/views/Home.vue'
 
 const isDemo = import.meta.env.VITE_DEMO === 'true'
@@ -73,9 +73,12 @@ router.beforeEach(async (to) => {
     if (platform.baseHost && !platform.tenant) {
         const domain = resolveDomain()
         if (!domain) return '/'
-        sessionStorage.removeItem('cms.site')
-        window.location.replace(tenantUrl(domain, to.path))
-        return false
+        if (hasSubdomain(domain)) {
+            sessionStorage.removeItem('cms.site')
+            window.location.replace(tenantUrl(domain, to.path))
+            return false
+        }
+        // Alt alan adı olmayan kiracı (ör. demoda yeni oluşturulan site) platform adresinde gösterilir.
     }
 
     // Url'deki dil parametresini global dil olarak atama

@@ -76,6 +76,9 @@ Tenants are addressed in one of two ways, chosen by one setting:
   reachable on its own address straight away. The demo cookie is scoped to the
   base host, which is what lets an edit made in the panel show up on the
   tenant's subdomain.
+- **Listed subdomains.** Where a wildcard is not available, `Platform:TenantSubdomains`
+  names the tenants that have their own subdomain (`nova,defne`). The others,
+  including tenants created later, open on the base host with `?site=`.
 - **Single host.** With the setting empty, everything is on one host and the
   tenant is chosen with `?site=`. This is the default for local development.
 
@@ -200,6 +203,7 @@ environment variables (`Section__Key`).
 | `Demo:Enabled` | Per-visitor workspaces and the demo account |
 | `Demo:IdleMinutes`, `Demo:MaxWorkspaces`, `Demo:MaxWorkspaceMb` | Workspace limits |
 | `Platform:BaseHost` | Host of the platform; tenants are served from its subdomains. Empty: single host with `?site=` |
+| `Platform:TenantSubdomains` | Comma-separated tenants that have a subdomain. Empty: all of them (needs wildcard DNS and certificate) |
 | `Storage:DataDir` | Where the database and uploads are written |
 | `TokenOptions:SecurityKey` | JWT signing key; a random one is generated per start when empty |
 | `Sso:LoginUrl` | Login service used when the demo is off |

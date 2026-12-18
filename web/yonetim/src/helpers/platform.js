@@ -2,12 +2,13 @@
  * Platformun adres düzeni. API'den bir kez öğrenilir:
  *  - baseHost doluysa kiracılar alt alan adlarından yayınlanır (nova.<baseHost>), platformun
  *    karşılama sayfası ve yönetim panelleri baseHost'un kendisindedir;
- *  - boşsa her şey tek adrestedir ve kiracı ?site= parametresiyle seçilir.
+ *  - subdomains doluysa yalnızca o kiracıların alt alan adı vardır, diğerleri ?site= ile açılır;
+ *  - baseHost boşsa her şey tek adrestedir ve kiracı ?site= parametresiyle seçilir.
  */
 import {reactive} from 'vue'
 
 // Tepkiseldir: adres düzeni öğrenilmeden çizilen bağlantılar sonradan kendini düzeltir.
-const state = reactive({baseHost: null, tenant: null})
+const state = reactive({baseHost: null, tenant: null, subdomains: null})
 
 export function loadPlatform() {
     const api = import.meta.env.VITE_API_BASE_URL || '/api'
@@ -24,10 +25,16 @@ export const platform = () => state
 
 const origin = (host) => `${window.location.protocol}//${host}${window.location.port ? ':' + window.location.port : ''}`
 
-// Bir kiracının ziyaretçi sitesindeki adres (path "/" ile başlar)
+// Kiracının kendi alt alan adı var mı? (subdomains listesi yoksa hepsinin vardır)
+export function hasSubdomain(domain) {
+    return !!state.baseHost && (!state.subdomains || state.subdomains.includes(domain))
+}
+
+// Bir kiracının ziyaretçi sitesindeki adres (path "/" ile başlar).
+// Alt alan adı olmayan kiracılar platform adresinde ?site= ile açılır.
 export function tenantUrl(domain, path = '/') {
-    if (state.baseHost) return origin(`${domain}.${state.baseHost}`) + path
-    return path + (path.includes('?') ? '&' : '?') + 'site=' + encodeURIComponent(domain)
+    if (hasSubdomain(domain)) return origin(`${domain}.${state.baseHost}`) + path
+    return platformUrl(path) + (path.includes('?') ? '&' : '?') + 'site=' + encodeURIComponent(domain)
 }
 
 // Platformun kendi adresi: karşılama sayfası ve paneller
